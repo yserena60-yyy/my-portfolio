@@ -6,7 +6,7 @@ An interactive portfolio of my research and creative work in digital humanities,
 
 ## What's inside
 
-- **Principal works**: *Uncertainty in Motion* (MA dissertation, UCC), *Vincent: A Life Behind the Name* and *Vestige*
+- **Principal works**: *Uncertainty in Motion* (MA dissertation, UCC), *Vincent van Gogh · A Life Behind the Name* and *Vestige*
 - **Three threads**: Uncertainty and the archive, Culture in space and interaction, and AI as collaborator and subject. Each thread opens as a book spread gathering its works.
 - **About**: my path into digital humanities, with a map of the museum cities that shaped it
 
