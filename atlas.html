@@ -364,8 +364,8 @@ footer h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,60
       </button>
       <button class="thread" style="--tc:var(--gold)" data-filter="ai" type="button">
         <span class="ini" aria-hidden="true">A</span>
-        <h3>AI and the reading of records</h3>
-        <p>Research into how AI systems read historical and personal data, and where they turn doubt into false precision.</p>
+        <h3>Algorithms and judgement</h3>
+        <p>Works and studies that ask what algorithms decide on our behalf, and how far those decisions can be trusted.</p>
         <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5Z"/><path d="M12 6.5v13"/></svg>Open the book<span class="ar" aria-hidden="true">&rarr;</span></span>
       </button>
     </div>
@@ -543,7 +543,7 @@ const P=[
   found:'A map becomes a new kind of tool once you decide what it shows. Keeping only heritage sites makes history visible in streets people walk every day, and letting visitors add places, stories and routes turns the map into a shared record that grows with the people who use it. Building it also showed me the hard part: reaching the few people who hold such knowledge, and giving others a reason to trust what they add.',
   hero:'vest_map',
   links:[['Try the demo','https://yserena60-yyy.github.io/culture_map/'],['View the code','https://github.com/yserena60-yyy/culture_map']]},
- {id:'genealogy',acc:'No. 26.13',title:'Porcelain Genealogies',kind:'Interactive research visualisation',year:'2026',tools:'Python, JavaScript',status:'Live page',threads:['archive'],
+ {id:'genealogy',acc:'No. 26.13',title:'Porcelain Genealogies',kind:'Interactive research visualisation',year:'2026',tools:'Python, JavaScript',status:'Live page',threads:['archive','ai'],
   one:'How each claim about an object travels from record to record.',
   why:'Museum records are written in layers: dealers\' labels, purchase books, record cards, notes added later, research databases and online catalogues. A date or an attribution can pass from one layer to the next for decades, and a doubt can disappear on the way. I wanted to see where each claim first appeared and who repeated it.',
   made:'An interactive page that traces the claims about eight objects in the Dresden and Burrell collections. Each record is split into its separate claims, such as date, form and ornament, and each claim is linked to the earlier record it most likely came from. Every link is graded as certain, likely or uncertain, and every claim is marked as first recorded, copied, changed in copying, or new. Visitors can replay the records in time order and click any line to compare the wording.',
@@ -570,7 +570,7 @@ const P=[
   found:'Weaving and computing share one long history of pattern, rule and repetition.',
   live:{code:LOOM,sound:true,cls:'',how:'The original sketch, running live. Drag to sew new stitches; press R to scatter thread or C to clear the loom. Sound begins after your first click.'},
   links:[]},
- {id:'disorder',acc:'No. 25.07',title:'Disordered Order',kind:'Generative art',year:'2025',tools:'p5.js',status:'Live specimen',threads:['space'],
+ {id:'disorder',acc:'No. 25.07',title:'Disordered Order',kind:'Generative art',year:'2025',tools:'p5.js',status:'Live specimen',threads:['space','ai'],
   one:'Rain that slips from your control the longer you leave it.',
   why:'How much of an outcome can a person steer, and how much belongs to the system around them? I wanted to stage that negotiation as weather.',
   made:'220 raindrops answer to two forces. The cursor acts as a wind of human intention, and a noise field stands for the system. An order value decays every frame and passes power from the cursor to the noise, so the rain scatters, and lightning strikes more often and more jaggedly. A click restores order for a moment.',
@@ -698,7 +698,7 @@ document.querySelectorAll('.thread').forEach(b=>{const t=b.dataset.filter,all=P.
   const pk=document.createElement('span');pk.className='peek';pk.setAttribute('aria-hidden','true');
   pk.innerHTML=[...all].sort((x,y)=>FEAT.includes(y.id)-FEAT.includes(x.id)).filter(p=>IMG[p.hero]).slice(0,3).map(p=>`<img src="${IMG[p.hero]}" alt="">`).join('');
   if(pk.innerHTML)b.insertBefore(pk,b.querySelector('.go'));});
-const TN={archive:'Uncertainty and the archive',space:'Culture in space and interaction',ai:'AI and the reading of records',writing:'Writing'};
+const TN={archive:'Uncertainty and the archive',space:'Culture in space and interaction',ai:'Algorithms and judgement',writing:'Writing'};
 const THR=['archive','space','ai'],TC={archive:'var(--wine)',space:'var(--verdigris)',ai:'var(--gold)'},TI={archive:'U',space:'C',ai:'A'},TR={archive:'I',space:'II',ai:'III'};
 const TD={};document.querySelectorAll('.thread').forEach(b=>TD[b.dataset.filter]=b.querySelector('p').textContent);
 const sp=document.getElementById('spread'),book=sp.querySelector('.book');let cur=null;
