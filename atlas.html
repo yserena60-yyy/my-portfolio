@@ -687,7 +687,7 @@ function renderer(canvas){const ctx=canvas.getContext('2d');let id=null,motif=nu
   return{set(m){motif=m;size();cancelAnimationFrame(id);id=requestAnimationFrame(frame);},stop(){cancelAnimationFrame(id)}};}
 
 const FEAT=['vestige','myth','vangogh'],RN=['I','II','III'];
-const TS={archive:'Uncertainty and the archive',space:'Culture in space',ai:'AI',writing:'Writing'};
+const TS={archive:'Uncertainty and the archive',space:'Culture in space',ai:'Algorithms and judgement',writing:'Writing'};
 const featEl=document.getElementById('featured');
 FEAT.forEach((id,i)=>{const p=P.find(q=>q.id===id);if(!p)return;const b=document.createElement('button');b.type='button';b.className='feat';b.setAttribute('aria-haspopup','dialog');
   b.innerHTML=`<span class="plate" style="display:block"><img src="${IMG[p.hero]||''}" alt="${p.title}" loading="lazy"></span><span><span class="pl">Principal work ${RN[i]}</span><span class="ft">${p.title}</span><span class="fo">${p.one}</span><span class="fk">${p.kind}, ${p.year}. ${p.tools}</span><span class="tags">${p.threads.map(t=>`<span class="tg tg-${t}">${TS[t]}</span>`).join('')}</span><span class="go">Open the record</span></span>`;
