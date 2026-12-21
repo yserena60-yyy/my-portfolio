@@ -11,11 +11,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Songti 
 header{padding:16px 16px 4px;max-width:1300px;margin:auto}
 h1{font-size:1.35em;margin:0 0 4px}
 .sub{color:var(--muted);font-size:.9em;margin:0}
-.wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:16px;max-width:1300px;margin:auto;padding:12px 16px}
-@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.wrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:16px;max-width:1400px;margin:auto;padding:12px 16px;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.gscroll{overflow-x:auto}
+@media(max-width:1000px){.gscroll svg{min-width:900px}}
+.finding{max-width:1400px;margin:auto;padding:4px 16px 0}
+.finding p{background:#fffbe6;border-left:4px solid #c9a227;padding:10px 14px;margin:6px 0;font-size:1.05em}
 svg{width:100%;height:auto;display:block;font-family:Arial,Helvetica,sans-serif}
 .node rect{stroke-width:1.5;cursor:pointer}
-.node text{font-size:14px;fill:#222;pointer-events:none}
+.node text{font-size:15px;fill:#222;pointer-events:none}
+.node text.bt{font-size:12px;font-style:italic}
+.bkey{display:inline-block;width:12px;height:12px;border:1px solid #888;vertical-align:-1px;margin-right:4px}
 .node:hover rect{stroke-width:3}
 .node.sel rect{stroke:var(--sel);stroke-width:4}
 .edge{cursor:pointer}
@@ -29,10 +35,13 @@ svg{width:100%;height:auto;display:block;font-family:Arial,Helvetica,sans-serif}
 .ptitle{font-size:14px;font-weight:bold;fill:#5a5230;cursor:pointer}
 .legend{font-size:.85em;color:var(--muted);margin-top:6px}
 .legend span{display:inline-block;margin-right:14px}
-#detail{border:1px solid #ddd;border-radius:6px;padding:14px 16px;background:var(--card);position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+#detail{border:1px solid #ddd;border-radius:6px;padding:14px 16px;background:var(--card);position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scroll-margin-top:12px}
+@media(max-width:1000px){#detail{position:static;max-height:none}}
+.back{font-size:.85em;font-family:Arial,sans-serif}
 #detail h2{font-size:1.1em;margin:.1em 0 .4em}
 .badge{display:inline-block;font-size:.75em;padding:1px 8px;border-radius:10px;margin-right:6px;font-family:Arial,sans-serif}
-.doc{background:#e3f1e3;color:#245c24}.inf{background:#fdecc8;color:#7a5200}
+.doc{background:#e3f1e3;color:#245c24}.inf{background:#fdecc8;color:#7a5200}.unc{background:#eee;color:#444}
+.edge:focus,.node:focus{outline:2px solid var(--sel)}
 .q{background:#fff;border-left:3px solid #c9b98a;padding:6px 10px;margin:6px 0}
 dt{font-weight:bold;margin-top:8px;font-size:.92em}
 dd{margin:2px 0 0 0}
@@ -46,10 +55,12 @@ section.open th{background:#f3efe6}
 <body>
 <header>
 <h1>Findspot claims: Freer jade winged cup F1931.19 and the Harvard pair</h1>
-<p class="sub">Click a box to see that claim and its evidence. Click a line (or its label) to see what the link means and what it rests on. Click a panel title for the object's sale record. Compiled 20 Dec 2026.</p>
+<p class="sub">Click a box (or Tab to it and press Enter) to see that claim and its evidence. Click a line (or its label) to see what the link means and what it rests on. Click a panel title for the object's sale record. Compiled 20 Dec 2026; basis tags added 21 Dec 2026.</p>
 </header>
+<div class="finding"><p><b>What this case shows.</b> In 1975 Loehr reported a Jincun findspot for the Harvard pair and, in the same sentence, dated the cups to late Eastern Zhou. Harvard now dates them to the Western Han, and its pages still reproduce Loehr's text. Neither the Freer nor the Harvard record states a basis for its current place or date. Start with C4 and C8, then C7.</p></div>
 <div class="wrap">
 <div>
+<div class="gscroll">
 <svg id="g" viewBox="0 0 1000 660" role="img" aria-label="Genealogy of findspot claims">
 <defs>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker>
@@ -61,14 +72,22 @@ section.open th{background:#f3efe6}
 <g id="edges"></g>
 <g id="nodes"></g>
 </svg>
+</div>
 <div class="legend">
 <span>━ thick arrow: a later document repeats a claim</span>
 <span>─ thin line: other documented relation</span>
-<span>┅ dashed, “?”: my inference, not documented</span>
+<span>┅ dashed grey: relation not established (my inference, or link uncertain)</span>
 <span>Box colours: red = 1934 letter; beige = published scholarship; blue = current museum record</span>
 </div>
+<div class="legend"><b>Strip at the foot of each box: what the claim rests on.</b> Solid strip = the source itself shows the basis; dashed strip = basis not shown, so the tag is my reading or a gap.<br>
+<span><i class="bkey" style="background:#d9ead3"></i>excavation record (none of the eight claims)</span>
+<span><i class="bkey" style="background:#f4cccc"></i>informant report</span>
+<span><i class="bkey" style="background:#d0e0e3"></i>restates an earlier record</span>
+<span><i class="bkey" style="background:#e4d7f0"></i>comparison with other objects (style)</span>
+<span><i class="bkey" style="background:#eeeeee"></i>basis not stated</span>
+<span><i class="bkey" style="background:#fff"></i>source not yet seen</span></div>
 </div>
-<aside id="detail"><h2>Select a box or a line</h2><p class="sub">Details and evidence appear here.</p></aside>
+<aside id="detail"><h2>Evidence panel</h2><p class="sub">Click a box, a line or a panel title in the diagram; its wording, source and basis appear here. Suggested start: C4 (Loehr 1975), then C8 (Harvard today), then C7 (Freer today).</p></aside>
 </div>
 
 <section class="open">
@@ -97,14 +116,14 @@ const OBJ={
 <dt>How I know it</dt><dd>Read directly on the Freer online record: ${a('freer','Freer F1931.19')}</dd>
 <dt>Gap</dt><dd>What Loo said about the findspot in 1931 is not online (Freer folder sheet and Purchase List).</dd>`},
  harvard:{title:"Harvard (Fogg) pair",body:`
-<dt>Objects</dt><dd>Jade Winged Oval Cup (Erbei), one of a pair: 1943.50.634.B (${a('hB','record 204876')}); its pair at ${a('hA','record 204875')} (object number not shown on that page).</dd>
+<dt>Objects</dt><dd>Jade Winged Oval Cup (Erbei), one of a pair: 1943.50.634.A (${a('hA','record 204875')}) and 1943.50.634.B (${a('hB','record 204876')}).</dd>
 <dt>Sale record (wording as found)</dt><dd><div class="q">“[Yamanaka &amp; Co., New York, October 21, 1929] sold; to Grenville L. Winthrop, New York (1929-1943), bequest; to Fogg Art Museum, 1943.”</div></dd>
 <dt>How I know it</dt><dd>Read directly on the Harvard online records.</dd>
 <dt>Note</dt><dd>The sale record names no findspot.</dd>`}
 };
 
 const N={
- C1:{x:30,y:70,w:250,lines:["C1 · 1934","Loo's agent (in White's letter):","'central part of Shantung'"],cls:"dealer",
+ C1:{x:30,y:70,w:250,lines:["C1 · 1934","Loo's agent (in White's letter):","'central part of Shantung'"],cls:"dealer",basis:{k:"inf",tag:"informant report",shown:true,note:"The letter names the speaker (Loo's agent) and records that he did not know the name of the place. How the agent knew of central Shandong is not stated. The report reached the record through two hands: the agent, then White's letter."},
   t:"C1 · 1934 · Loo's agent, reported in Bishop White's letter",
   body:`<dt>Claim</dt><dd>The cup came from central Shandong.</dd>
 <dt>Who</dt><dd>C. T. Loo's agent, as reported by Bishop William Charles White (怀履光) in a letter of 22 November 1934.</dd>
@@ -112,7 +131,7 @@ const N={
 <dt>Object</dt><dd>Freer cup F1931.19</dd>
 <dt>Where I read it</dt><dd>Smithsonian jade catalogue, curatorial remark 3 (an undated folder-sheet note quoting the letter): ${a('jades','jade catalogue entry')}</dd>
 <dt>How reliable is my reading</dt><dd>The quotation is the museum's transcription; the original letter (Freer Gallery of Art Archives) was not seen.</dd>`},
- C2:{x:330,y:70,w:250,lines:["C2 · 1934","Chang Tzu-mei (in White's letter):","not from Lo yang"],cls:"dealer",
+ C2:{x:330,y:70,w:250,lines:["C2 · 1934","Chang Tzu-mei (in White's letter):","not from Lo yang"],cls:"dealer",basis:{k:"inf",tag:"informant report",shown:true,note:"The speaker is named (Chang Tzu-mei), and the letter says he was shown a photograph. The ground for his certainty is not stated."},
   t:"C2 · 1934 · Chang Tzu-mei, reported in the same letter",
   body:`<dt>Claim</dt><dd>The cup did not come from Luoyang.</dd>
 <dt>Who</dt><dd>Chang Tzu-mei, who was shown a photograph of the cup, as reported in White's letter.</dd>
@@ -120,7 +139,7 @@ const N={
 <dt>Object</dt><dd>Freer cup F1931.19</dd>
 <dt>Where I read it</dt><dd>Jade catalogue, remark 3: ${a('jades','jade catalogue entry')}</dd>
 <dt>Note</dt><dd>The statement names Luoyang. Jincun lies near Luoyang, but the letter as quoted does not name Jincun.</dd>`},
- C3:{x:30,y:250,w:240,lines:["C3 · 1937 or 1944","Umehara, pl. LXXVIII:","among Chin-ts'un objects"],cls:"sch",
+ C3:{x:30,y:250,w:240,lines:["C3 · 1937 or 1944","Umehara, pl. LXXVIII:","among Chin-ts'un objects"],cls:"sch",basis:{k:"unseen",tag:"source not yet seen",shown:false,note:"Umehara's own entry has not been read, so whether he relied on a dealer's report, on style, or on another record is unknown."},
   t:"C3 · 1937 or 1944 · Umehara Sueji",
   body:`<dt>Claim</dt><dd>The cup belongs with the objects from Jincun (by inclusion in a Jincun volume).</dd>
 <dt>Who</dt><dd>Umehara Sueji, <i>Rakuyō Kinson kobo shūei</i> (洛陽金村古墓聚英), pl. LXXVIII.</dd>
@@ -128,67 +147,68 @@ const N={
 <dt>Where I read it</dt><dd>${a('law','Lawton 1982, p. 155')} · ${a('freer','Freer F1931.19 (Published References)')}</dd>
 <dt>Date problem</dt><dd>Lawton's bibliography lists the Kyoto 1937 edition. The National Diet Library records the 1937 edition with 54 plates (${a('ndl37','NDL 1937')}) and the 1944 訂補 edition with 121 plates (${a('ndl44','NDL 1944')}). Plate LXXVIII may be in the 1944 edition, or plate numbers may not match the sheet count.</dd>
 <dt>Not seen</dt><dd>Umehara's own wording and his basis for including the cup.</dd>`},
- C5:{x:300,y:400,w:290,lines:["C5 · 1982 · Lawton:","White reports 'definitely did not","come from Chin-ts'un', 'central Shantung'"],cls:"sch",
+ C5:{x:300,y:400,w:290,lines:["C5 · 1982 · Lawton:","White reports 'definitely did not","come from Chin-ts'un', 'central Shantung'"],cls:"sch",basis:{k:"res",tag:"restates an earlier record",shown:true,note:"Lawton cites White's letter (n.3, Freer Gallery of Art Archives). The basis is that record, with the speaker and wording changed (see lines e2, e3)."},
   t:"C5 · 1982 · Thomas Lawton on the Freer cup",
   body:`<dt>Claim</dt><dd>Reports that the cup did not come from Jincun and came from central Shandong.</dd>
 <dt>Who</dt><dd>Thomas Lawton, <i>Chinese Art of the Warring States Period</i> (Freer Gallery of Art, 1982), cat. 102, p. 155.</dd>
 <dt>Wording as found</dt><dd><div class="q">“In a letter dated November 22, 1934, Bishop William Charles White reports, however, that the Freer cup definitely did not come from Chin-ts'un but from an unspecified site in central Shantung Province. [n.3: Freer Gallery of Art Archives. Umehara Sueji, however, includes the Freer cup in his book on objects from Chin-ts'un, Rakuyo, pl. LXXVIII.]”</div></dd>
 <dt>Where I read it</dt><dd>${a('law','Lawton 1982, p. 155 (page image)')} · ${a('lawtxt','full OCR text')} (OCR, obvious errors corrected)</dd>
 <dt>Also on this page</dt><dd>Lawton dates the cup “Warring States period, 5th–4th centuries B.C.”</dd>`},
- C7:{x:40,y:545,w:260,lines:["C7 · today · Freer record:","'Probably Jincun'"],cls:"now",
+ C7:{x:40,y:545,w:260,lines:["C7 · today · Freer record:","'Probably Jincun'"],cls:"now",basis:{k:"none",tag:"basis not stated",shown:false,note:"The record gives no source for \u201cProbably Jincun\u201d. Two possible bases are drawn as dashed lines: Umehara's inclusion (C3) or the Harvard comparison (C6). Both are my inferences."},
   t:"C7 · current · Freer online record",
   body:`<dt>Claim</dt><dd>The cup probably came from Jincun.</dd>
 <dt>Wording as found</dt><dd><div class="q">Geography: “China, Probably Jincun, Henan province”</div><div class="q">Chinese caption: 中國，疑似河南金村出土</div></dd>
 <dt>Who and when</dt><dd>Who entered the Geography field, and when, is not recorded. The Chinese caption was added in 2024 (remark 10; caption by Jingmin Zhang).</dd>
 <dt>Where I read it</dt><dd>${a('freer','Freer F1931.19')} · ${a('jades','jade catalogue entry')}</dd>
 <dt>Note</dt><dd>The page gives no source for “Probably Jincun” and does not mention Shandong in this field.</dd>`},
- C4:{x:650,y:250,w:310,lines:["C4 · 1975 · Loehr:","'Credibly reported to have come","from Chin-ts'un near Lo-yang'"],cls:"sch",
+ C4:{x:650,y:250,w:310,lines:["C4 · 1975 · Loehr:","Reported findspot: Jincun","Dating (same sentence):","likely late Eastern Zhou"],cls:"sch",basis:{k:"inf",tag:"informant report (unnamed)",shown:true,note:"Loehr writes \u201ccredibly reported\u201d, so the basis is a report; the reporter is not named. \u201cCredibly\u201d is Loehr's own assessment of it."},
   t:"C4 · 1975 · Max Loehr on the Harvard pair",
   body:`<dt>Claim</dt><dd>The pair came from Jincun.</dd>
 <dt>Who</dt><dd>Max Loehr, in Loehr and Huber, <i>Ancient Chinese Jades from the Grenville L. Winthrop Collection in the Fogg Art Museum</i> (1975), cat. 522 (522a, 522b), pp. 354–357.</dd>
 <dt>Wording as found</dt><dd><div class="q">“Credibly reported to have come from Chin-ts'un near Lo-yang, the cups are likely to date from late Eastern Chou.”</div></dd>
 <dt>Where I read it</dt><dd>Reproduced on the Harvard records: ${a('hA','204875')} · ${a('hB','204876')} (book itself not seen)</dd>
-<dt>Note</dt><dd>No source is named for the report.</dd>`},
- C6:{x:650,y:400,w:150,lines:["C6 · 1982 · Lawton:","'said to have come","from Chin-ts'un'"],cls:"sch",
+<dt>Note</dt><dd>No source is named for the report. The reported findspot and the date stand in one sentence; the sentence does not say whether the findspot was a reason for the date.</dd>`},
+ C6:{x:650,y:420,w:150,lines:["C6 · 1982 · Lawton:","'said to have come","from Chin-ts'un'"],cls:"sch",basis:{k:"res",tag:"restates Loehr",shown:true,note:"For the pair's Jincun findspot Lawton cites Loehr (n.2). The comparison with the Freer cup in the same sentence is a stylistic judgement about the objects; Lawton does not use it here to give the cup a findspot."},
   t:"C6 · 1982 · Thomas Lawton on the Harvard pair",
   body:`<dt>Claim</dt><dd>The pair is said to have come from Jincun.</dd>
 <dt>Wording as found</dt><dd><div class="q">“The closest parallel to the Freer cup is the pair in the Fogg Museum, which is said to have come from Chin-ts'un, near Loyang, Honan Province. [n.2: Loehr, Jades, no. 522]”</div></dd>
 <dt>Where I read it</dt><dd>${a('law','Lawton 1982, p. 155')}</dd>
 <dt>Note</dt><dd>The same sentence also calls the pair the Freer cup's closest parallel. That is a comparison between objects; Lawton does not use it here to assign a findspot to the Freer cup.</dd>`},
- C8:{x:815,y:545,w:150,lines:["C8 · today ·","Harvard fields:","'China'; no Jincun"],cls:"now",
+ C8:{x:790,y:545,w:185,lines:["C8 · today · Harvard:","Western Han; 'China'","Loehr text still shown"],cls:"now",basis:{k:"none",tag:"basis not stated",shown:false,note:"No source is given for \u201cEast Asia, China\u201d or for the Western Han date. Jenny So (2019) may explain the redating; not yet read."},
   t:"C8 · current · Harvard online records",
   body:`<dt>What the current fields say</dt><dd><div class="q">“Creation Place: East Asia, China”; “Han dynasty, Western Han period, 206 BCE-9 CE”</div></dd>
 <dt>Note</dt><dd>No current field names Jincun, but the pages still reproduce Loehr's 1975 text with “Chin-ts'un”. A creation place is not a findspot, so this records an absence, not a rejection. No reason for the Western Han date is given; it may be explained in Jenny So (2019), cat. 41A, pp. 288–90.</dd>
-<dt>Where I read it</dt><dd>${a('hA','204875')} · ${a('hB','204876 (1943.50.634.B)')}</dd>
+<dt>Where I read it</dt><dd>${a('hA','204875 (1943.50.634.A)')} · ${a('hB','204876 (1943.50.634.B)')}</dd>
 <dt>Context</dt><dd>A Han date alone does not exclude Jincun: Xu Jian notes later objects in the Jincun group (${a('xu','Huo Hongwei lecture, 2018')}).</dd>`}
 };
 
 const E=[
- {id:"e1",from:"C3",to:"C1",type:"contradicts",kind:"doc",style:"thin",path:"M150,142 L150,248",lx:160,ly:198,
+ {id:"e1",from:"C3",to:"C1",type:"contradicts",kind:"doc",style:"thin",path:"M150,162 L150,248",lx:160,ly:198,
   body:`<dt>What the line means</dt><dd>Two place statements about the same cup point to different regions: Jincun near Luoyang in Henan (C3) and central Shandong (C1).</dd>
 <dt>Evidence</dt><dd>Lawton sets them against each other on p. 155: the letter's Shandong report in the text, then in n.3 “Umehara Sueji, however, includes the Freer cup in his book on objects from Chin-ts'un”. ${a('law','Lawton 1982, p. 155')}</dd>`},
- {id:"e2",from:"C1",to:"C5",type:"restated, source shifted",kind:"doc",style:"thick",path:"M265,142 L385,398",lx:250,ly:222,
+ {id:"e2",from:"C1",to:"C5",type:"restated, source shifted",kind:"doc",style:"thick",path:"M265,162 L385,398",lx:250,ly:222,
   body:`<dt>What the line means</dt><dd>Lawton (C5) repeats the Shandong statement from the letter (C1).</dd>
 <dt>Evidence</dt><dd>Lawton cites the letter (n.3, “Freer Gallery of Art Archives”) and writes “central Shantung Province”. ${a('law','Lawton 1982, p. 155')}</dd>
 <dt>What changed</dt><dd>In the letter the statement comes from Loo's agent. Lawton presents it as what White reports.</dd>`},
- {id:"e3",from:"C2",to:"C5",type:"restated, wording changed",kind:"doc",style:"thick",path:"M455,142 L480,398",lx:392,ly:285,
-  body:`<dt>What the line means</dt><dd>Lawton (C5) repeats Chang Tzu-mei's statement from the letter (C2), with different wording.</dd>
-<dt>Evidence: the two wordings</dt><dd><div class="q">Letter (as quoted in the folder sheet): “he was definitely sure that the object did not come from Lo yang”</div><div class="q">Lawton 1982: “White reports, however, that the Freer cup definitely did not come from Chin-ts'un”</div>${a('jades','jade catalogue, remark 3')} · ${a('law','Lawton 1982, p. 155')}</dd>
-<dt>What changed</dt><dd>The place named (Lo yang → Chin-ts'un) and the person holding the certainty (Chang Tzu-mei → White).</dd>`},
- {id:"e4",from:"C3",to:"C7",type:"inferred basis?",kind:"inf",style:"dash",path:"M150,322 L150,543",lx:95,ly:440,
+ {id:"e3",from:"C2",to:"C5",type:"related wording; link uncertain",kind:"unc",style:"dash",noarrow:true,path:"M455,162 L480,398",lx:378,ly:330,
+  body:`<dt>What the line means</dt><dd>Lawton (C5) and Chang Tzu-mei's statement (C2) share wording, but whether Lawton drew on Chang's statement is not established.</dd>
+<dt>The two wordings</dt><dd><div class="q">Letter (as quoted in the folder sheet): “he was definitely sure that the object did not come from Lo yang”</div><div class="q">Lawton 1982: “White reports, however, that the Freer cup definitely did not come from Chin-ts'un but from an unspecified site in central Shantung Province”</div>${a('jades','jade catalogue, remark 3')} · ${a('law','Lawton 1982, p. 155')}</dd>
+<dt>Why the link is uncertain</dt><dd>Both use “definitely”. Lawton's “not … Chin-ts'un” may restate Chang's “not … Lo yang”, or it may follow from the agent's report of central Shandong (C1). The material in hand does not separate the two.</dd>
+<dt>What is documented</dt><dd>Lawton cites White's letter and presents the statement as what White reports; Chang Tzu-mei is not named.</dd>`},
+ {id:"e4",from:"C3",to:"C7",type:"inferred basis?",kind:"inf",style:"dash",path:"M150,342 L150,543",lx:95,ly:440,
   body:`<dt>What the line means</dt><dd>My inference: the Freer record's “Probably Jincun” (C7) may rest on Umehara's placement of the cup among Jincun objects (C3).</dd>
 <dt>Why I suggest it</dt><dd>Both point to Jincun, and Umehara appears in the Freer reference list. ${a('freer','Freer F1931.19')}</dd>
 <dt>Why it stays an inference</dt><dd>The jade catalogue's change log has no entry for the origin field, so who entered “Probably Jincun”, when, and on what basis is not recorded.</dd>
 <dt>How to test it</dt><dd>Ask the Freer curator or registrar; read Umehara's entry for pl. LXXVIII.</dd>`},
- {id:"e5",from:"C4",to:"C6",type:"restated",kind:"doc",style:"thick",path:"M720,322 L720,398",lx:680,ly:365,
+ {id:"e5",from:"C4",to:"C6",type:"restated",kind:"doc",style:"thick",path:"M720,362 L720,418",lx:728,ly:404,
   body:`<dt>What the line means</dt><dd>Lawton (C6) repeats Loehr's Jincun statement for the Harvard pair (C4).</dd>
 <dt>Evidence</dt><dd>Lawton, n.2: “Loehr, Jades, no. 522.” ${a('law','Lawton 1982, p. 155')}</dd>
 <dt>What changed</dt><dd>Loehr's “credibly reported” becomes Lawton's “said to have come from”.</dd>`},
- {id:"e6",from:"C4",to:"C8",type:"not in current fields",kind:"doc",style:"thin",path:"M890,322 L890,543",lx:818,ly:440,
+ {id:"e6",from:"C4",to:"C8",type:"not in current fields",kind:"doc",style:"thin",path:"M890,362 L890,543",lx:818,ly:470,
   body:`<dt>What the line means</dt><dd>Loehr's Jincun statement (C4) is not carried into Harvard's current fields (C8).</dd>
 <dt>Evidence</dt><dd>Current fields give “Creation Place: East Asia, China” and a Western Han date; no field names Jincun. The pages still reproduce Loehr's 1975 text. ${a('hA','204875')} · ${a('hB','204876')}</dd>
 <dt>Limits</dt><dd>This records an absence, not a rejection: a creation place is not a findspot field, and the reason for the redating is not given.</dd>`},
- {id:"e7",from:"C6",to:"C7",type:"inferred basis?",kind:"inf",style:"dash",path:"M700,475 C660,610 450,620 302,590",lx:420,ly:612,
+ {id:"e7",from:"C6",to:"C7",type:"inferred basis?",kind:"inf",style:"dash",path:"M700,515 C660,620 450,622 302,590",lx:420,ly:612,
   body:`<dt>What the line means</dt><dd>My inference: the Freer record's “Probably Jincun” (C7) may have been carried over from the Jincun attribution of the Harvard pair (C6), because Lawton names the pair as the cup's closest parallel.</dd>
 <dt>Why I suggest it</dt><dd>The resemblance is documented (Lawton: “The closest parallel to the Freer cup is the pair in the Fogg Museum”). In the same catalogue Lawton uses resemblance to assign Jincun to other Freer jades: cat. 80, “Comparison of the Freer pendant with a piece in the Fogg Museum supports a common provenance … on that basis, the Freer ornament can tentatively be associated with the jade pieces said to have been found at Chin-ts'un”; cat. 79, “comparison of the overall design still suggests a Chin-ts'un provenance”. ${a('lawtxt','Lawton 1982 full text (cat. 79, 80, pp. 136–137)')}</dd>
 <dt>Why it stays an inference</dt><dd>For this cup Lawton does not draw that conclusion: he places the Shandong letter next to the parallel. No document says the Freer field was set on the basis of the Harvard pair.</dd>
@@ -209,25 +229,30 @@ const gN=document.getElementById('nodes'),gE=document.getElementById('edges'),de
 const fill={dealer:["var(--dealer)","var(--dealerb)"],sch:["var(--sch)","var(--schb)"],now:["var(--now)","var(--nowb)"]};
 function el(t,attrs,parent){const e=document.createElementNS(ns,t);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
 function clearSel(){document.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'))}
-function show(title,badge,body){det.innerHTML=`<h2>${title}</h2>${badge||''}<dl>${body}</dl>`;if(window.innerWidth<900)det.scrollIntoView({behavior:'smooth'})}
-for(const id in N){const n=N[id];const h=n.lines.length*18+18;n.h=h;
+function show(title,badge,body){det.innerHTML=`<h2>${title}</h2>${badge||''}<dl>${body}</dl>${window.innerWidth<=1000?'<p class="back"><a href="#g">↑ back to the diagram</a></p>':''}`;if(window.innerWidth<=1000)det.scrollIntoView({behavior:'smooth'});else det.scrollTop=0}
+const BC={exc:'#d9ead3',inf:'#f4cccc',res:'#d0e0e3',cmp:'#e4d7f0',none:'#eeeeee',unseen:'#ffffff'};
+for(const id in N){const n=N[id];const h=n.lines.length*18+18+20;n.h=h;
  const g=el('g',{class:'node',id:'n_'+id,tabindex:0},gN);
  el('rect',{x:n.x,y:n.y,width:n.w,height:h,rx:5,fill:fill[n.cls][0],stroke:fill[n.cls][1]},g);
  n.lines.forEach((ln,i)=>{const t=el('text',{x:n.x+n.w/2,y:n.y+23+i*18,'text-anchor':'middle'},g);t.textContent=ln;if(i==0)t.setAttribute('font-weight','bold')});
- const go=()=>{clearSel();g.classList.add('sel');show(n.t,'',n.body)};
+ const b=n.basis;const st=el('rect',{x:n.x+4,y:n.y+h-24,width:n.w-8,height:19,rx:3,fill:BC[b.k],stroke:'#888','stroke-width':1},g);if(!b.shown)st.setAttribute('stroke-dasharray','4 3');
+ const bt=el('text',{x:n.x+n.w/2,y:n.y+h-10,'text-anchor':'middle',class:'bt'},g);bt.textContent=b.tag;
+ const bb=`<dt>Basis (what the claim rests on)</dt><dd><b>${b.tag}</b> · ${b.shown?'shown in the source':'not shown in the source'}<br>${b.note}</dd>`;
+ const go=()=>{clearSel();g.classList.add('sel');show(n.t,'',bb+n.body)};
  g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 }
 for(const e of E){const g=el('g',{class:'edge',id:e.id},gE);
  el('path',{d:e.path,class:'hit'},g);
- const v=el('path',{d:e.path,class:'vis','stroke-width':e.style==='thick'?3.5:1.5,'marker-end':e.type==='contradicts'?'':'url(#arr)'},g);
- if(e.style==='dash')v.setAttribute('stroke-dasharray','6 5');
+ const v=el('path',{d:e.path,class:'vis','stroke-width':e.style==='thick'?3.5:1.5,'marker-end':(e.type==='contradicts'||e.noarrow)?'':'url(#arr)'},g);
+ if(e.style==='dash'){v.setAttribute('stroke-dasharray','6 5');v.style.stroke='#999'}
+ g.setAttribute('tabindex',0);
  const lg=el('g',{class:'elabel'},gE);const tw=e.type.length*6.9+14;
  el('rect',{x:e.lx,y:e.ly-13,width:tw,height:19,rx:3},lg);
  const tt=el('text',{x:e.lx+7,y:e.ly+1},lg);tt.textContent=e.type;
- const badge=e.kind==='doc'?'<span class="badge doc">documented</span>':'<span class="badge inf">my inference</span>';
+ const badge=e.kind==='doc'?'<span class="badge doc">documented</span>':e.kind==='unc'?'<span class="badge unc">link uncertain</span>':'<span class="badge inf">my inference</span>';
  const go=()=>{clearSel();g.classList.add('sel');lg.classList.add('sel');document.getElementById('n_'+e.from).classList.add('sel');document.getElementById('n_'+e.to).classList.add('sel');
    show(`${e.from} → ${e.to} · ${e.type}`,badge,`<dt>From</dt><dd>${N[e.from].t}</dd><dt>To</dt><dd>${N[e.to].t}</dd>`+e.body)};
- g.addEventListener('click',go);lg.addEventListener('click',go);lg.style.cursor='pointer';
+ g.addEventListener('click',go);g.addEventListener('keydown',ev=>{if(ev.key==='Enter')go()});lg.addEventListener('click',go);lg.style.cursor='pointer';
 }
 document.querySelectorAll('.ptitle').forEach(t=>t.addEventListener('click',()=>{clearSel();const o=OBJ[t.dataset.obj];show(o.title,'',o.body)}));
 const tb=document.getElementById('gaps');G.forEach(r=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td>`;tb.appendChild(tr)});
